@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kost Ku — Sistem Manajemen Kost Modern oleh Ketik Solusi</title>
+  <link rel="icon" type="image/jpeg" href="assets/images/logo_kost.jpg" />
+  <link rel="shortcut icon" type="image/jpeg" href="assets/images/logo_kost.jpg" />
+  <link rel="apple-touch-icon" href="assets/images/logo_kost.jpg" />
+  <style>
+    :root {
+      --bg: #040b18;
+      --surface: #0a162c;
+      --surface-2: #0f2140;
+      --border: rgba(125, 211, 252, 0.16);
+      --primary: #1d4ed8;
+      --primary-bright: #3b82f6;
+      --cyan: #38bdf8;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 18% 8%, rgba(29, 78, 216, 0.25), transparent 46%),
+        radial-gradient(circle at 86% 24%, rgba(56, 189, 248, 0.13), transparent 42%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    .scroll-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary-bright), var(--cyan));
+      z-index: 70;
+    }
+
+    /* HEADER */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(4, 11, 24, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 900;
+      font-size: 19px;
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: #ffffff;
+      padding: 2px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      font-weight: 900;
+      font-size: 13px;
+      color: #0d47a1;
+      border: 2px solid rgba(125, 211, 252, 0.55);
+      box-shadow: 0 0 22px rgba(59, 130, 246, 0.45);
+      flex-shrink: 0;
+    }
+
+    .brand-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .nav-menu a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .nav-menu a:hover {
+      color: var(--text);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 13px;
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, background 0.22s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-bright));
+      color: #fff;
+      box-shadow: 0 12px 28px rgba(37, 99, 235, 0.38);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 16px 34px rgba(59, 130, 246, 0.5);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover {
+      background: rgba(59, 130, 246, 0.12);
+      border-color: rgba(125, 211, 252, 0.4);
+    }
+
+    @keyframes floatCard {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* HERO */
+    .hero {
+      padding: 46px 0 34px;
+    }
+
+    .hero-wrap {
+      display: grid;
+      grid-template-columns: 1.2fr 0.95fr;
+      gap: 38px;
+      align-items: center;
+    }
+
+    .top-brand-banner {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(15, 33, 64, 0.88);
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      border-radius: 16px;
+      padding: 8px 14px 8px 8px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+    }
+
+    .top-brand-banner .banner-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      background: #fff;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-weight: 900;
+      color: #0d47a1;
+    }
+
+    .top-brand-banner .banner-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .top-brand-banner strong {
+      display: block;
+      font-size: 13.5px;
+      color: #f8fafc;
+      line-height: 1.25;
+    }
+
+    .top-brand-banner span {
+      display: block;
+      font-size: 11.5px;
+      color: #7dd3fc;
+      line-height: 1.25;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #7dd3fc;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-size: 46px;
+      line-height: 1.08;
+      font-weight: 900;
+      letter-spacing: -0.9px;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, #60a5fa, var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 15.5px;
+      margin-bottom: 24px;
+      max-width: 540px;
+    }
+
+    .hero-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .mini-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .mini-metrics strong {
+      display: block;
+      font-size: 19px;
+      font-weight: 900;
+    }
+
+    .mini-metrics span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* REALISTIC PHONE MOCKUP */
+    .phone-stage {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      padding: 12px 0;
+    }
+
+    .floating-badge {
+      position: absolute;
+      z-index: 6;
+      background: rgba(15, 33, 64, 0.92);
+      border: 1px solid rgba(125, 211, 252, 0.34);
+      backdrop-filter: blur(12px);
+      border-radius: 15px;
+      padding: 10px 14px;
+      font-size: 11.5px;
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.48);
+      animation: floatCard 4.5s ease-in-out infinite;
+    }
+
+    .floating-badge.b-top {
+      top: 34px;
+      left: 0;
+    }
+
+    .floating-badge.b-bot {
+      bottom: 34px;
+      right: 0;
+      animation-delay: 1.5s;
+    }
+
+    .floating-badge strong {
+      display: block;
+      font-size: 12.5px;
+      color: #7dd3fc;
+    }
+
+    .realistic-phone {
+      width: 266px;
+      position: relative;
+      background: linear-gradient(145deg, #475569 0%, #1e293b 24%, #090d16 55%, #334155 100%);
+      border-radius: 44px;
+      padding: 9px;
+      box-shadow:
+        0 28px 64px rgba(0, 0, 0, 0.68),
+        0 0 0 1px rgba(255, 255, 255, 0.14),
+        inset 0 0 0 1.5px rgba(255, 255, 255, 0.12);
+    }
+
+    .realistic-phone::before {
+      content: "";
+      position: absolute;
+      left: -3px;
+      top: 96px;
+      width: 3px;
+      height: 58px;
+      border-radius: 3px 0 0 3px;
+      background: linear-gradient(180deg, #64748b, #1e293b);
+    }
+
+    .realistic-phone::after {
+      content: "";
+      position: absolute;
+      right: -3px;
+      top: 114px;
+      width: 3px;
+      height: 44px;
+      border-radius: 0 3px 3px 0;
+      background: linear-gradient(180deg, #64748b, #1e293b);
+    }
+
+    .phone-bezel {
+      background: #03060c;
+      border-radius: 36px;
+      padding: 5px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .phone-camera-dot {
+      position: absolute;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #2563eb 0%, #0f172a 48%, #020408 100%);
+      box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.9), 0 0 6px rgba(56, 189, 248, 0.35);
+      pointer-events: none;
+    }
+
+    .phone-glass-sheen {
+      position: absolute;
+      inset: 0;
+      border-radius: 32px;
+      background: linear-gradient(125deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.02) 32%, transparent 58%);
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .phone-display {
+      width: 100%;
+      aspect-ratio: 9 / 19.5;
+      border-radius: 31px;
+      overflow: hidden;
+      background: #f1f6fc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .phone-display img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .phone-fallback-single {
+      width: 100%;
+      height: 100%;
+      padding: 36px 14px 18px;
+      display: grid;
+      gap: 10px;
+      align-content: center;
+      background: linear-gradient(180deg, #e7f1fd 0%, #f8fbff 100%);
+      color: #0f172a;
+    }
+
+    .phone-fallback-single .f-tag {
+      width: fit-content;
+      background: #dbeafe;
+      color: #1d4ed8;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .phone-fallback-single .f-box {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .phone-fallback-single strong {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 3px;
+    }
+
+    .phone-fallback-single span {
+      font-size: 12px;
+      color: #475569;
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 46px 0;
+    }
+
+    .sec-title {
+      max-width: 680px;
+      margin-bottom: 24px;
+    }
+
+    .sec-title.center {
+      margin: 0 auto 28px;
+      text-align: center;
+    }
+
+    .sec-title h2 {
+      font-size: 30px;
+      font-weight: 900;
+      letter-spacing: -0.4px;
+      margin-bottom: 6px;
+    }
+
+    .sec-title p {
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .bento-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+    }
+
+    .bento-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(125, 211, 252, 0.42);
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    .bento-num {
+      font-size: 11.5px;
+      font-weight: 900;
+      color: var(--cyan);
+      margin-bottom: 8px;
+    }
+
+    .bento-card h3 {
+      font-size: 16.5px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .bento-card p {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .bento-list {
+      list-style: none;
+      font-size: 12.5px;
+      color: var(--text);
+      display: grid;
+      gap: 5px;
+    }
+
+    .bento-list li::before {
+      content: "• ";
+      color: var(--cyan);
+      font-weight: 900;
+    }
+
+    .showcase-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 28px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.34);
+    }
+
+    .tab-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .s-tab {
+      padding: 9px 15px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .s-tab.active,
+    .s-tab:hover {
+      background: linear-gradient(135deg, var(--primary), var(--primary-bright));
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .showcase-content {
+      display: grid;
+      grid-template-columns: 266px 1fr;
+      gap: 36px;
+      align-items: center;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .showcase-content.fade-out {
+      opacity: 0.35;
+      transform: translateY(6px);
+    }
+
+    .screen-label-tag {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    .copy-side h3 {
+      font-size: 24px;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+
+    .copy-side > p {
+      color: var(--muted);
+      font-size: 14.5px;
+      margin-bottom: 16px;
+    }
+
+    .copy-list {
+      list-style: none;
+      display: grid;
+      gap: 9px;
+      margin-bottom: 22px;
+      font-size: 13.5px;
+    }
+
+    .copy-list li::before {
+      content: "• ";
+      color: var(--cyan);
+      font-weight: 900;
+    }
+
+    .faq-wrap {
+      max-width: 840px;
+      margin: 0 auto;
+      display: grid;
+      gap: 10px;
+    }
+
+    .faq-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .faq-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      padding: 16px 20px;
+      text-align: left;
+      font-size: 14.5px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .faq-plus {
+      font-size: 18px;
+      color: var(--cyan);
+      transition: transform 0.22s ease;
+      flex-shrink: 0;
+    }
+
+    .faq-card.open .faq-plus {
+      transform: rotate(45deg);
+    }
+
+    .faq-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+      padding: 0 20px;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    .faq-card.open .faq-body {
+      max-height: 220px;
+      padding-bottom: 16px;
+    }
+
+    .creator-strip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .creator-strip h3 {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .creator-strip p {
+      color: var(--muted);
+      font-size: 13.5px;
+      max-width: 660px;
+    }
+
+    .band-download {
+      margin: 0 0 48px;
+      background: linear-gradient(135deg, rgba(29, 78, 216, 0.26), var(--surface) 65%);
+      border: 1px solid rgba(125, 211, 252, 0.34);
+      border-radius: 26px;
+      padding: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .band-download h2 {
+      font-size: 24px;
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+
+    .band-download p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 22px 0 36px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    footer a {
+      color: #7dd3fc;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    @media (max-width: 860px) {
+      .hero-wrap,
+      .bento-grid,
+      .showcase-content {
+        grid-template-columns: 1fr;
+      }
+      .hero h1 {
+        font-size: 35px;
+      }
+      .nav-menu,
+      .floating-badge {
+        display: none;
+      }
+      .realistic-phone {
+        margin: 0 auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-bar" id="scrollBar"></div>
+
+  <header>
+    <div class="container nav">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">
+          <img src="assets/images/logo_kost.jpg" alt="Logo Kost Ku" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
+          <span style="display:none;">KK</span>
+        </span>
+        <span>Kost Ku</span>
+      </a>
+
+      <nav class="nav-menu">
+        <a href="#penjelasan">Penjelasan APK</a>
+        <a href="#layar">Preview HP</a>
+        <a href="#faq">FAQ</a>
+        <a href="#pembuat">Ketik Solusi</a>
+      </nav>
+
+      <a href="download.html" class="btn btn-primary">Unduh Aplikasi</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-wrap">
+        <div class="reveal show">
+          <div class="top-brand-banner">
+            <div class="banner-logo">
+              <img src="assets/images/logo_kost.jpg" alt="Logo Kost Ku" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
+              <span style="display:none;">KK</span>
+            </div>
+            <div>
+              <strong>KOST KU • Kelola Kost Lebih Mudah</strong>
+              <span>Aplikasi Android oleh Ketik Solusi</span>
+            </div>
+          </div>
+
+          <div class="eyebrow">Manajemen Kost Android</div>
+          <h1>Atur kamar &amp; kas kost <span>lebih tenang</span></h1>
+          <p>
+            Kost Ku membantu pengelola kost mencatat unit kamar, penghuni, pengingat WhatsApp, pembayaran dengan bukti transfer dan nota resmi berstempel LUNAS, laporan PDF/Excel, keamanan PIN 6 digit lokal, serta notifikasi pembayaran dan backup bulanan.
+          </p>
+          <div class="hero-btns">
+            <a href="download.html" class="btn btn-primary">Unduh Aplikasi</a>
+            <a href="#penjelasan" class="btn btn-outline">Penjelasan Lengkap</a>
+          </div>
+          <div class="mini-metrics">
+            <div>
+              <strong>PIN 6 Digit</strong>
+              <span>Tanpa login email</span>
+            </div>
+            <div>
+              <strong>Notifikasi</strong>
+              <span>Bayar &amp; backup</span>
+            </div>
+            <div>
+              <strong>Export Kas</strong>
+              <span>PDF &amp; Excel</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="phone-stage reveal show">
+          <div class="floating-badge b-top">
+            <strong>Pengingat Tempo &amp; WA</strong>
+            <span>Pantau jatuh tempo harian</span>
+          </div>
+
+          <div class="realistic-phone">
+            <div class="phone-bezel">
+              <div class="phone-camera-dot"></div>
+              <div class="phone-glass-sheen"></div>
+              <div class="phone-display">
+                <img src="assets/images/screen_beranda.jpg" alt="Beranda Kost Ku" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" />
+                <div class="phone-fallback-single" style="display:none;">
+                  <span class="f-tag">BERANDA</span>
+                  <div class="f-box">
+                    <strong>Saldo Bersih &amp; Arus Kas</strong>
+                    <span>Rekap pemasukan, pengeluaran, dan okupansi kamar.</span>
+                  </div>
+                  <div class="f-box">
+                    <strong>Akses Cepat &amp; Jatuh Tempo</strong>
+                    <span>Masuk ke Kamar, Penghuni, atau kirim pengingat WA.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="floating-badge b-bot">
+            <strong>Notifikasi &amp; Backup</strong>
+            <span>Pengingat rutin terjadwal</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="penjelasan" class="reveal">
+      <div class="sec-title">
+        <div class="eyebrow">Penjelasan Aplikasi</div>
+        <h2>Hal penting yang perlu diketahui tentang Kost Ku</h2>
+        <p>Dirancang agar pencatatan kost tetap rapi, cepat diakses di HP Android, dan mudah diarsipkan.</p>
+      </div>
+
+      <div class="bento-grid">
+        <div class="bento-card">
+          <div class="bento-num">01 / KEAMANAN &amp; AKSES</div>
+          <h3>Kunci PIN 6 Digit Lokal</h3>
+          <p>Aplikasi dibuka langsung ke layar PIN 6 digit (saat diaktifkan) tanpa ketergantungan login akun email.</p>
+          <ul class="bento-list">
+            <li>PIN 6 digit tersimpan secara lokal di aplikasi</li>
+            <li>Bisa diaktifkan, dinonaktifkan, atau diubah kapan saja</li>
+            <li>Dilengkapi tombol kunci cepat dari tampilan aplikasi</li>
+          </ul>
+        </div>
+
+        <div class="bento-card">
+          <div class="bento-num">02 / PENGHUNI, WA &amp; NOTA</div>
+          <h3>Tagihan, Bukti &amp; Nota LUNAS</h3>
+          <p>Memudahkan penagihan sewa bulanan sekaligus dokumentasi pembayaran dan kuitansi resmi penghuni.</p>
+          <ul class="bento-list">
+            <li>Deteksi jatuh tempo terdekat &amp; kirim pengingat ke WhatsApp</li>
+            <li>Lampirkan foto bukti transfer dari galeri atau kamera</li>
+            <li>Nota resmi berstempel LUNAS + bukti di bawah &amp; cetak PDF</li>
+          </ul>
+        </div>
+
+        <div class="bento-card">
+          <div class="bento-num">03 / KEUANGAN &amp; BACKUP</div>
+          <h3>Arus Kas, PDF, Excel &amp; Notifikasi</h3>
+          <p>Mencatat pemasukan serta pengeluaran per bulan dan cabang kost dengan pengingat rutin serta cadangan data.</p>
+          <ul class="bento-list">
+            <li>Unduh laporan keuangan PDF &amp; export Excel (.xlsx)</li>
+            <li>Backup database (.db) agar data mudah diamankan</li>
+            <li>Notifikasi pengingat pembayaran &amp; backup bulanan</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="layar" class="reveal">
+      <div class="sec-title">
+        <div class="eyebrow">Preview Layar HP</div>
+        <h2>Tampilan per menu &amp; penjelasan di samping</h2>
+        <p>Klik tab menu untuk melihat satu tampilan penuh tiap gambar layar beserta penjelasannya.</p>
+      </div>
+
+      <div class="showcase-panel">
+        <div class="tab-strip" role="tablist">
+          <button type="button" class="s-tab active" data-tab="beranda">Beranda</button>
+          <button type="button" class="s-tab" data-tab="kamar">Kamar</button>
+          <button type="button" class="s-tab" data-tab="penghuni">Penghuni</button>
+          <button type="button" class="s-tab" data-tab="keuangan">Keuangan</button>
+          <button type="button" class="s-tab" data-tab="lainnya">Lainnya</button>
+        </div>
+
+        <div class="showcase-content" id="showcaseContent">
+          <div>
+            <div class="realistic-phone">
+              <div class="phone-bezel">
+                <div class="phone-camera-dot"></div>
+                <div class="phone-glass-sheen"></div>
+                <div class="phone-display">
+                  <img id="tabImg" src="assets/images/screen_beranda.jpg" alt="Beranda" onerror="onTabImgError()" />
+                  <div class="phone-fallback-single" id="tabFallback" style="display:none;">
+                    <span class="f-tag" id="fbBadge">BERANDA</span>
+                    <div class="f-box">
+                      <strong id="fbTitle">Beranda &amp; Ringkasan Harian</strong>
+                      <span id="fbDesc">Saldo bersih, arus kas, okupansi kamar, akses cepat, dan pengingat jatuh tempo.</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="screen-label-tag"><span id="tabFile">assets/images/screen_beranda.jpg</span></p>
+          </div>
+
+          <div class="copy-side">
+            <h3 id="copyTitle">Beranda &amp; Ringkasan Harian</h3>
+            <p id="copyDesc">
+              Menampilkan ringkasan kondisi keuangan dan hunian kost secara jelas dengan akses cepat dan pemantauan jatuh tempo.
+            </p>
+            <ul class="copy-list" id="copyList">
+              <li>Saldo bersih, pemasukan, dan pengeluaran dengan tombol sembunyikan nominal</li>
+              <li>Ringkasan kamar kosong, kamar terisi, dan persentase okupansi</li>
+              <li>Daftar jatuh tempo terdekat dengan tombol pengingat WhatsApp</li>
+            </ul>
+            <a href="download.html" class="btn btn-primary">Unduh Aplikasi (.APK)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="reveal">
+      <div class="sec-title center">
+        <div class="eyebrow">FAQ</div>
+        <h2>Pertanyaan yang sering diajukan</h2>
+        <p>Jawaban singkat seputar penggunaan, keamanan, notifikasi, dan instalasi APK Kost Ku.</p>
+      </div>
+
+      <div class="faq-wrap">
+        <div class="faq-card">
+          <button type="button" class="faq-trigger" onclick="toggleFaq(this)">
+            <span>Apakah aplikasi Kost Ku menggunakan login email?</span>
+            <span class="faq-plus">+</span>
+          </button>
+          <div class="faq-body">
+            Tidak. Kost Ku memakai PIN 6 digit lokal (saat diaktifkan) sehingga pengelola bisa langsung masuk menggunakan PIN tanpa proses login email.
+          </div>
+        </div>
+
+        <div class="faq-card">
+          <button type="button" class="faq-trigger" onclick="toggleFaq(this)">
+            <span>Notifikasi apa saja yang tersedia di aplikasi?</span>
+            <span class="faq-plus">+</span>
+          </button>
+          <div class="faq-body">
+            Tersedia notifikasi pengingat pembayaran/jatuh tempo sewa penghuni serta pengingat rutin backup data bulanan agar cadangan data tidak terlewat.
+          </div>
+        </div>
+
+        <div class="faq-card">
+          <button type="button" class="faq-trigger" onclick="toggleFaq(this)">
+            <span>Bagaimana cara mencadangkan dan mengekspor data kost?</span>
+            <span class="faq-plus">+</span>
+          </button>
+          <div class="faq-body">
+            Anda dapat melakukan backup database (.db), mengekspor data ke Excel (.xlsx), serta mengunduh atau mencetak laporan keuangan dan kuitansi resmi berstempel LUNAS dalam format PDF.
+          </div>
+        </div>
+
+        <div class="faq-card">
+          <button type="button" class="faq-trigger" onclick="toggleFaq(this)">
+            <span>Bagaimana cara menginstal file APK di HP Android?</span>
+            <span class="faq-plus">+</span>
+          </button>
+          <div class="faq-body">
+            Klik tombol <strong>Unduh Aplikasi</strong> untuk beralih ke halaman unduh, ambil file APK dari Google Drive, lalu izinkan instalasi dari sumber tidak dikenal pada browser atau aplikasi pengunduh Anda.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pembuat" class="reveal">
+      <div class="creator-strip">
+        <div>
+          <div class="eyebrow" style="margin-bottom: 6px;">Pengembang Aplikasi</div>
+          <h3>Dibuat oleh Ketik Solusi</h3>
+          <p>
+            Kost Ku dikembangkan oleh <strong>Ketik Solusi</strong> untuk membantu pencatatan kamar, penghuni, nota pembayaran, arus kas, dan laporan operasional kost secara praktis di Android.
+          </p>
+        </div>
+        <a href="https://ketiksolusi.github.io/website1/" target="_blank" rel="noopener" class="btn btn-outline">
+          Kunjungi Ketik Solusi
+        </a>
+      </div>
+
+      <div class="band-download">
+        <div>
+          <h2>Siap pasang Kost Ku di Android?</h2>
+          <p>Beralih ke halaman download untuk mengunduh file APK dan melihat langkah instalasinya.</p>
+        </div>
+        <a href="download.html" class="btn btn-primary">Unduh Aplikasi</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Kost Ku • Dikembangkan oleh <a href="https://ketiksolusi.github.io/website1/" target="_blank" rel="noopener">Ketik Solusi</a>
+    </div>
+  </footer>
+
+  <script>
+    const TAB_ITEMS = {
+      beranda: {
+        img: "assets/images/screen_beranda.jpg",
+        badge: "BERANDA",
+        title: "Beranda & Ringkasan Harian",
+        desc: "Menampilkan ringkasan kondisi keuangan dan hunian kost secara jelas dengan akses cepat dan pemantauan jatuh tempo.",
+        bullets: [
+          "Saldo bersih, pemasukan, dan pengeluaran dengan tombol sembunyikan nominal",
+          "Ringkasan kamar kosong, kamar terisi, dan persentase okupansi",
+          "Daftar jatuh tempo terdekat dengan tombol pengingat WhatsApp"
+        ]
+      },
+      kamar: {
+        img: "assets/images/screen_kamar.jpeg",
+        badge: "KAMAR",
+        title: "Manajemen Kamar & Cabang",
+        desc: "Mengatur kamar tersedia dan terisi per cabang kost, tarif bulanan, tambah kamar, serta pendaftaran penghuni baru.",
+        bullets: [
+          "Filter cabang kost, pencarian nomor kamar/penghuni, dan ringkasan unit",
+          "Tambah, ubah, atau hapus kamar beserta tarif sewanya",
+          "Isi penghuni langsung dari unit kamar yang tersedia"
+        ]
+      },
+      penghuni: {
+        img: "assets/images/screen_penghuni.jpeg",
+        badge: "PENGHUNI",
+        title: "Manajemen Penghuni & Nota Resmi",
+        desc: "Memantau jatuh tempo, mengirim pengingat WhatsApp, mencatat pembayaran dengan bukti transfer, dan membuka nota resmi.",
+        bullets: [
+          "Penanda mendekati jatuh tempo (<= 5 hari) dan status terlambat",
+          "Nota resmi berstempel LUNAS beserta bukti transfer di bawah dan cetak PDF",
+          "Check-out aman serta pemulihan penghuni dengan riwayat utuh"
+        ]
+      },
+      keuangan: {
+        img: "assets/images/screen_keuangan.jpeg",
+        badge: "KEUANGAN",
+        title: "Keuangan, Laporan PDF & Export Excel",
+        desc: "Merekap pemasukan dan pengeluaran per bulan serta mengekspor laporan ke format PDF maupun Excel.",
+        bullets: [
+          "Navigasi bulan serta filter cabang kost dan jenis transaksi",
+          "Catat transaksi pemasukan maupun pengeluaran baru",
+          "Unduh laporan PDF dan export data ke Excel (.xlsx)"
+        ]
+      },
+      lainnya: {
+        img: "assets/images/screen_lainnya.jpeg",
+        badge: "LAINNYA",
+        title: "Pengaturan PIN, Cabang, Catatan & Backup",
+        desc: "Mengatur PIN 6 digit lokal tanpa email, daftar cabang kost, tata tertib, catatan bebas, dan pencadangan data.",
+        bullets: [
+          "Aktifkan, nonaktifkan, atau ubah PIN 6 digit langsung di aplikasi",
+          "Kelola cabang kost, tata tertib, dan catatan bebas (sticky notes)",
+          "Backup database (.db) dan export data penghuni/pembayaran"
+        ]
+      }
+    };
+
+    function onTabImgError() {
+      document.getElementById("tabImg").style.display = "none";
+      document.getElementById("tabFallback").style.display = "grid";
+    }
+
+    const tabs = document.querySelectorAll(".s-tab");
+    const showcaseContent = document.getElementById("showcaseContent");
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const key = tab.getAttribute("data-tab");
+        const data = TAB_ITEMS[key];
+        if (!data) return;
+
+        tabs.forEach((t) => t.classList.toggle("active", t === tab));
+        showcaseContent.classList.add("fade-out");
+
+        setTimeout(() => {
+          const img = document.getElementById("tabImg");
+          const fb = document.getElementById("tabFallback");
+          fb.style.display = "none";
+          img.style.display = "block";
+          img.src = data.img;
+          img.alt = data.title;
+
+          document.getElementById("tabFile").textContent = data.img;
+          document.getElementById("fbBadge").textContent = data.badge;
+          document.getElementById("fbTitle").textContent = data.title;
+          document.getElementById("fbDesc").textContent = data.desc;
+          document.getElementById("copyTitle").textContent = data.title;
+          document.getElementById("copyDesc").textContent = data.desc;
+          document.getElementById("copyList").innerHTML = data.bullets.map((b) => `<li>${b}</li>`).join("");
+
+          showcaseContent.classList.remove("fade-out");
+        }, 140);
+      });
+    });
+
+    function toggleFaq(btn) {
+      btn.parentElement.classList.toggle("open");
+    }
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) e.target.classList.add("show");
+        });
+      },
+      { threshold: 0.12 }
+    );
+    document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+    const bar = document.getElementById("scrollBar");
+    window.addEventListener("scroll", () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.width = `${h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0}%`;
+    });
+  </script>
+</body>
+</html>

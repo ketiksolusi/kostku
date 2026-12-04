@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unduh Kost Ku — Android APK oleh Ketik Solusi</title>
+  <link rel="icon" type="image/jpeg" href="assets/images/logo_kost.jpg" />
+  <link rel="shortcut icon" type="image/jpeg" href="assets/images/logo_kost.jpg" />
+  <link rel="apple-touch-icon" href="assets/images/logo_kost.jpg" />
+  <style>
+    :root {
+      --bg: #040b18;
+      --surface: #0a162c;
+      --surface-2: #0f2140;
+      --border: rgba(125, 211, 252, 0.16);
+      --primary: #1d4ed8;
+      --primary-bright: #3b82f6;
+      --cyan: #38bdf8;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(29, 78, 216, 0.24), transparent 48%),
+        radial-gradient(circle at 82% 25%, rgba(56, 189, 248, 0.12), transparent 42%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    @keyframes enterUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .enter {
+      animation: enterUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(4, 11, 24, 0.88);
+      backdrop-filter: blur(14px);
+    }
+
+    .nav {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 900;
+      font-size: 19px;
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: #ffffff;
+      padding: 2px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      font-weight: 900;
+      font-size: 13px;
+      color: #0d47a1;
+      border: 2px solid rgba(125, 211, 252, 0.55);
+      box-shadow: 0 0 22px rgba(59, 130, 246, 0.45);
+      flex-shrink: 0;
+    }
+
+    .brand-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .nav-links a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 20px;
+      border-radius: 13px;
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-bright));
+      color: #fff;
+      box-shadow: 0 12px 28px rgba(37, 99, 235, 0.4);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .main-grid {
+      padding: 50px 0 36px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.95fr;
+      gap: 34px;
+      align-items: start;
+    }
+
+    .kicker {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 10px;
+    }
+
+    .left-col h1 {
+      font-size: 42px;
+      line-height: 1.1;
+      font-weight: 900;
+      letter-spacing: -0.7px;
+      margin-bottom: 14px;
+    }
+
+    .left-col h1 span {
+      background: linear-gradient(90deg, #60a5fa, var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .left-col > p {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 24px;
+      max-width: 500px;
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .spec-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .spec-box:hover {
+      border-color: rgba(125, 211, 252, 0.36);
+      transform: translateY(-2px);
+    }
+
+    .spec-box small {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .spec-box strong {
+      font-size: 14.5px;
+      font-weight: 800;
+    }
+
+    .download-card {
+      background: linear-gradient(160deg, var(--surface-2) 0%, var(--surface) 75%);
+      border: 1px solid rgba(125, 211, 252, 0.24);
+      border-radius: 26px;
+      padding: 28px;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .app-icon-box {
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      background: #ffffff;
+      padding: 2px;
+      border: 2px solid rgba(125, 211, 252, 0.5);
+      overflow: hidden;
+      margin-bottom: 16px;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      color: #0d47a1;
+    }
+
+    .app-icon-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 13px;
+      display: block;
+    }
+
+    .download-card h2 {
+      font-size: 22px;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+
+    .download-card > p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    .cta-stack {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .note-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .install-strip {
+      padding: 8px 0 46px;
+    }
+
+    .install-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+    }
+
+    .install-card h3 {
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .steps-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .step-item {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .step-item span {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--cyan);
+      margin-bottom: 4px;
+    }
+
+    .step-item strong {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    .step-item p {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 20px 0 34px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    footer a {
+      color: #7dd3fc;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    @media (max-width: 860px) {
+      .main-grid,
+      .steps-row {
+        grid-template-columns: 1fr;
+      }
+      .left-col h1 {
+        font-size: 33px;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">
+          <img src="assets/images/logo_kost.jpg" alt="Logo Kost Ku" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
+          <span style="display:none;">KK</span>
+        </span>
+        <span>Kost Ku</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html#penjelasan">Penjelasan</a>
+        <a href="index.html#layar">Preview HP</a>
+        <a href="index.html#faq">FAQ</a>
+      </nav>
+
+      <a href="index.html" class="btn btn-outline">Kembali ke Beranda</a>
+    </div>
+  </header>
+
+  <main class="container enter">
+    <section class="main-grid">
+      <div class="left-col">
+        <div class="kicker">Unduh Aplikasi • Ketik Solusi</div>
+        <h1>Pasang <span>Kost Ku</span> di Android</h1>
+        <p>
+          Unduh berkas APK Kost Ku yang dibuat oleh <strong>Ketik Solusi</strong> untuk mengelola kamar, penghuni, nota pembayaran, arus kas, dan notifikasi pengingat di perangkat Android.
+        </p>
+
+        <div class="spec-grid">
+          <div class="spec-box">
+            <small>Platform</small>
+            <strong>Android</strong>
+          </div>
+          <div class="spec-box">
+            <small>Format Berkas</small>
+            <strong>APK (~64,3 MB)</strong>
+          </div>
+          <div class="spec-box">
+            <small>Keamanan</small>
+            <strong>PIN 6 Digit Lokal</strong>
+          </div>
+          <div class="spec-box">
+            <small>Pengembang</small>
+            <strong>Ketik Solusi</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="download-card">
+        <div class="app-icon-box">
+          <img src="assets/images/logo_kost.jpg" alt="Ikon Kost Ku" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
+          <span style="display:none;">KK</span>
+        </div>
+        <h2>Kost Ku untuk Android</h2>
+        <p>
+          Klik tombol di bawah untuk mengunduh file APK dari Google Drive atau membuka halaman berkas di Google Drive.
+        </p>
+
+        <div class="cta-stack">
+          <a
+            href="https://drive.google.com/uc?export=download&id=1mv_zx05JJXe2tYJ2YO1pA6shzHGJeybg"
+            target="_blank"
+            rel="noopener"
+            class="btn btn-primary"
+          >
+            Unduh APK
+          </a>
+          <a
+            href="https://drive.google.com/file/d/1mv_zx05JJXe2tYJ2YO1pA6shzHGJeybg/view?usp=sharing"
+            target="_blank"
+            rel="noopener"
+            class="btn btn-outline"
+          >
+            Buka di Google Drive
+          </a>
+        </div>
+
+        <div class="note-box">
+          Saat memasang file APK, izinkan instalasi dari sumber tidak dikenal pada browser atau aplikasi pengunduh perangkat Anda.
+        </div>
+      </div>
+    </section>
+
+    <section id="langkah" class="install-strip">
+      <div class="install-card">
+        <h3>Langkah Singkat Instalasi</h3>
+        <div class="steps-row">
+          <div class="step-item">
+            <span>LANGKAH 01</span>
+            <strong>Unduh File APK</strong>
+            <p>Tekan tombol Unduh APK untuk menyimpan berkas instalasi dari Google Drive ke HP.</p>
+          </div>
+          <div class="step-item">
+            <span>LANGKAH 02</span>
+            <strong>Izinkan Instalasi</strong>
+            <p>Aktifkan izin instalasi dari sumber tidak dikenal di pengaturan perangkat bila diminta.</p>
+          </div>
+          <div class="step-item">
+            <span>LANGKAH 03</span>
+            <strong>Atur PIN &amp; Mulai</strong>
+            <p>Buka Kost Ku, izinkan notifikasi &amp; kamera/galeri, lalu mulai atur cabang, kamar, dan PIN.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Kost Ku • Dikembangkan oleh <a href="https://ketiksolusi.github.io/website1/" target="_blank" rel="noopener">Ketik Solusi</a>
+    </div>
+  </footer>
+</body>
+</html>
