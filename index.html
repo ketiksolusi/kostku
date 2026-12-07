@@ -596,7 +596,8 @@
 
     .screen-label-tag {
       text-align: center;
-      font-size: 11.5px;
+      font-size: 12px;
+      font-weight: 600;
       color: var(--muted);
       margin-top: 10px;
     }
@@ -940,7 +941,7 @@
                 </div>
               </div>
             </div>
-            <p class="screen-label-tag"><span id="tabFile">assets/images/screen_beranda.jpg</span></p>
+            <p class="screen-label-tag"><span id="tabFile">Tampilan Layar Kost Ku</span></p>
           </div>
 
           <div class="copy-side">
@@ -1043,6 +1044,7 @@
     const TAB_ITEMS = {
       beranda: {
         img: "assets/images/screen_beranda.jpg",
+        label: "Tampilan Layar Beranda",
         badge: "BERANDA",
         title: "Beranda & Ringkasan Harian",
         desc: "Menampilkan ringkasan kondisi keuangan dan hunian kost secara jelas dengan akses cepat dan pemantauan jatuh tempo.",
@@ -1054,6 +1056,7 @@
       },
       kamar: {
         img: "assets/images/screen_kamar.jpeg",
+        label: "Tampilan Layar Kamar",
         badge: "KAMAR",
         title: "Manajemen Kamar & Cabang",
         desc: "Mengatur kamar tersedia dan terisi per cabang kost, tarif bulanan, tambah kamar, serta pendaftaran penghuni baru.",
@@ -1065,6 +1068,7 @@
       },
       penghuni: {
         img: "assets/images/screen_penghuni.jpeg",
+        label: "Tampilan Layar Penghuni",
         badge: "PENGHUNI",
         title: "Manajemen Penghuni & Nota Resmi",
         desc: "Memantau jatuh tempo, mengirim pengingat WhatsApp, mencatat pembayaran dengan bukti transfer, dan membuka nota resmi.",
@@ -1076,6 +1080,7 @@
       },
       keuangan: {
         img: "assets/images/screen_keuangan.jpeg",
+        label: "Tampilan Layar Keuangan",
         badge: "KEUANGAN",
         title: "Keuangan, Laporan PDF & Export Excel",
         desc: "Merekap pemasukan dan pengeluaran per bulan serta mengekspor laporan ke format PDF maupun Excel.",
@@ -1087,6 +1092,7 @@
       },
       lainnya: {
         img: "assets/images/screen_lainnya.jpeg",
+        label: "Tampilan Layar Lainnya",
         badge: "LAINNYA",
         title: "Pengaturan PIN, Cabang, Catatan & Backup",
         desc: "Mengatur PIN 6 digit lokal tanpa email, daftar cabang kost, tata tertib, catatan bebas, dan pencadangan data.",
@@ -1123,7 +1129,7 @@
           img.src = data.img;
           img.alt = data.title;
 
-          document.getElementById("tabFile").textContent = data.img;
+          document.getElementById("tabFile").textContent = data.label;
           document.getElementById("fbBadge").textContent = data.badge;
           document.getElementById("fbTitle").textContent = data.title;
           document.getElementById("fbDesc").textContent = data.desc;
